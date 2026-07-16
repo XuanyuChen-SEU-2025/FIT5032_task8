@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 
@@ -9,10 +9,12 @@ const formData = ref({
   confirmPassword: '',
   isAustralian: false,
   reason: '',
+  suburb: 'Clayton',
   gender: ''
 })
 
 const submittedCards = ref([])
+const reasonContainsFriend = computed(() => /\bfriend\b/i.test(formData.value.reason))
 
 const submitForm = () => {
   validateName(true)
@@ -33,6 +35,7 @@ const clearForm = () => {
     confirmPassword: '',
     isAustralian: false,
     reason: '',
+    suburb: 'Clayton',
     gender: ''
   }
 
@@ -153,8 +156,8 @@ const validateConfirmPassword = (showError) => {
               </div>
             </div>
           </div>
-          <div class="row mb-3">
-            <div class="col-md-6 col-sm-6">
+          <div class="row mb-3 align-items-start">
+            <div class="col-md-4 col-sm-12">
               <div class="form-check">
                 <input
                   type="checkbox"
@@ -165,15 +168,26 @@ const validateConfirmPassword = (showError) => {
                 <label class="form-check-label" for="isAustralian">Australian Resident?</label>
               </div>
             </div>
-          </div>
-          <div class="mb-3">
-            <label for="reason" class="form-label">Reason for joining</label>
-            <textarea
-              class="form-control"
-              id="reason"
-              rows="3"
-              v-model="formData.reason"
-            ></textarea>
+            <div class="col-md-4 col-sm-12">
+              <label for="reason" class="form-label">Reason for joining</label>
+              <textarea
+                class="form-control"
+                id="reason"
+                rows="3"
+                v-model="formData.reason"
+              ></textarea>
+              <div v-if="errors.reason" class="text-danger">{{ errors.reason }}</div>
+              <div v-if="reasonContainsFriend" class="text-success">Great to have a friend</div>
+            </div>
+            <div class="col-md-4 col-sm-12">
+              <label for="suburb" class="form-label">Suburb</label>
+              <input
+                type="text"
+                class="form-control"
+                id="suburb"
+                :value="formData.suburb"
+              />
+            </div>
           </div>
           <div class="text-center">
             <button type="submit" class="btn btn-primary me-2">Submit</button>
