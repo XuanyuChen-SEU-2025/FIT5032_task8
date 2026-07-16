@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 
@@ -14,14 +14,19 @@ const formData = ref({
 })
 
 const submittedCards = ref([])
-const reasonContainsFriend = computed(() => /\bfriend\b/i.test(formData.value.reason))
 
 const submitForm = () => {
   validateName(true)
   validatePassword(true)
   validateConfirmPassword(true)
+  validateReason(true)
 
-  if (!errors.value.username && !errors.value.password && !errors.value.confirmPassword) {
+  if (
+    !errors.value.username &&
+    !errors.value.password &&
+    !errors.value.confirmPassword &&
+    !errors.value.reason
+  ) {
     const { username, password, isAustralian, gender, reason } = formData.value
     submittedCards.value.push({ username, password, isAustralian, gender, reason })
     clearForm()
@@ -40,6 +45,8 @@ const clearForm = () => {
   }
 
   errors.value.confirmPassword = null
+  errors.value.reason = null
+  success.value.reason = null
 }
 
 const errors = ref({
@@ -48,6 +55,10 @@ const errors = ref({
   confirmPassword: null,
   resident: null,
   gender: null,
+  reason: null
+})
+
+const success = ref({
   reason: null
 })
 
@@ -93,6 +104,20 @@ const validateConfirmPassword = (showError) => {
   }
 
   errors.value.confirmPassword = null
+  return true
+}
+
+const validateReason = (blur) => {
+  success.value.reason = /\bfriend\b/i.test(formData.value.reason)
+    ? 'Great to have a friend'
+    : null
+
+  if (formData.value.reason.length < 10) {
+    if (blur) errors.value.reason = 'Reason must be at least 10 characters'
+    return false
+  }
+
+  errors.value.reason = null
   return true
 }
 </script>
@@ -174,10 +199,12 @@ const validateConfirmPassword = (showError) => {
                 class="form-control"
                 id="reason"
                 rows="3"
+                @blur="validateReason(true)"
+                @input="validateReason(false)"
                 v-model="formData.reason"
               ></textarea>
               <div v-if="errors.reason" class="text-danger">{{ errors.reason }}</div>
-              <div v-if="reasonContainsFriend" class="text-success">Great to have a friend</div>
+              <div v-if="success.reason" class="text-success">{{ success.reason }}</div>
             </div>
             <div class="col-md-4 col-sm-12">
               <label for="suburb" class="form-label">Suburb</label>
