@@ -14,15 +14,14 @@ import Aura from '@primevue/themes/aura'
 import { initializeApp } from 'firebase/app'
 import { initFirebaseAuthListener } from './firebaseAuth'
 
-// Replace the placeholder values below with your own Firebase Web App config
-// from Firebase Console -> Project settings -> Your apps -> Web app.
+// Firebase Web App config from Firebase Console -> Project settings -> Your apps.
 const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_AUTH_DOMAIN',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_STORAGE_BUCKET',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: 'AIzaSyC4kc0RaxNIrimzYOLy34YRAVskUIb3PWQ',
+  authDomain: 'fit5032-task7.firebaseapp.com',
+  projectId: 'fit5032-task7',
+  storageBucket: 'fit5032-task7.firebasestorage.app',
+  messagingSenderId: '502952416031',
+  appId: '1:502952416031:web:c01451497225f2169ad62a'
 }
 
 initializeApp(firebaseConfig)
