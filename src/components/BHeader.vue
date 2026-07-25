@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router'
 
 import { isAuthenticated, logout } from '../auth'
+import { isFirebaseAuthenticated, roleLabel } from '../firebaseAuth'
 
 const router = useRouter()
 
@@ -33,16 +34,31 @@ const handleLogout = () => {
             Logout
           </button>
         </li>
-        <li class="nav-item">
-          <router-link to="/FireLogin" class="nav-link" active-class="active">
-            Firebase Login
-          </router-link>
-        </li>
-        <li class="nav-item">
-          <router-link to="/FireRegister" class="nav-link" active-class="active">
-            Firebase Register
-          </router-link>
-        </li>
+        <!-- Firebase auth nav: signed-out shows Register/Login, signed-in shows role + Logout -->
+        <template v-if="!isFirebaseAuthenticated">
+          <li class="nav-item">
+            <router-link to="/FireRegister" class="nav-link" active-class="active">
+              Firebase Register
+            </router-link>
+          </li>
+          <li class="nav-item">
+            <router-link to="/FireLogin" class="nav-link" active-class="active">
+              Firebase Login
+            </router-link>
+          </li>
+        </template>
+        <template v-else>
+          <li class="nav-item">
+            <router-link to="/FireDashboard" class="nav-link" active-class="active">
+              Current role: {{ roleLabel }}
+            </router-link>
+          </li>
+          <li class="nav-item">
+            <router-link to="/FireLogout" class="nav-link" active-class="active">
+              Firebase Logout
+            </router-link>
+          </li>
+        </template>
       </ul>
     </header>
   </div>

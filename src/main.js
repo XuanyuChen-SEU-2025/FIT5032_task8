@@ -12,6 +12,7 @@ import Aura from '@primevue/themes/aura'
 // import Column from 'primevue/Column'
 
 import { initializeApp } from 'firebase/app'
+import { initFirebaseAuthListener } from './firebaseAuth'
 
 // Replace the placeholder values below with your own Firebase Web App config
 // from Firebase Console -> Project settings -> Your apps -> Web app.
@@ -25,6 +26,9 @@ const firebaseConfig = {
 }
 
 initializeApp(firebaseConfig)
+
+// Start listening for Firebase auth state changes (keeps role/state reactive).
+initFirebaseAuthListener()
 
 const app = createApp(App)
 app.use(PrimeVue, { theme: { preset: Aura } })

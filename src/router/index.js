@@ -7,6 +7,9 @@ import LoginView from '../views/LoginView.vue'
 import AccessDeniedView from '../views/AccessDeniedView.vue'
 import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
 import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
+import FirebaseDashboardView from '@/views/FirebaseDashboardView.vue'
+import FirebaseLogoutView from '@/views/FirebaseLogoutView.vue'
+import { isFirebaseAuthenticated } from '../firebaseAuth'
 
 const routes = [
   {
@@ -41,6 +44,19 @@ const routes = [
     path: '/FireRegister',
     name: 'FireRegister',
     component: FirebaseRegisterView
+  },
+  {
+    path: '/FireDashboard',
+    name: 'FireDashboard',
+    component: FirebaseDashboardView,
+    meta: {
+      requiresFirebaseAuth: true
+    }
+  },
+  {
+    path: '/FireLogout',
+    name: 'FireLogout',
+    component: FirebaseLogoutView
   }
 ]
 
@@ -59,6 +75,10 @@ router.beforeEach((to) => {
 
   if (to.name === 'Login' && isAuthenticated.value) {
     return { name: 'About' }
+  }
+
+  if (to.meta.requiresFirebaseAuth && !isFirebaseAuthenticated.value) {
+    return { name: 'FireLogin' }
   }
 })
 

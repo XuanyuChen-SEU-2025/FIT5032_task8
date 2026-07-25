@@ -4,6 +4,8 @@ import { useRouter } from 'vue-router'
 
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth'
 
+import { roleForEmail } from '../firebaseAuth'
+
 const router = useRouter()
 
 const email = ref('')
@@ -13,10 +15,14 @@ const auth = getAuth()
 
 const signin = () => {
   signInWithEmailAndPassword(auth, email.value, password.value)
-    .then(() => {
+    .then((userCredential) => {
       console.log('Firebase Sign In Successful!')
+      console.log(userCredential.user)
       console.log(auth.currentUser)
-      router.push('/')
+      // Derive role from the authenticated user's email (frontend mapping).
+      const role = roleForEmail(userCredential.user.email)
+      console.log('Current role:', role)
+      router.push('/FireDashboard')
     })
     .catch((error) => {
       console.log(error.code)
