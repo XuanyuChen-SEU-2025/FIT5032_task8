@@ -2,10 +2,13 @@
 import { ref } from 'vue'
 import { addDoc, collection } from 'firebase/firestore'
 
+import BookList from '../components/BookList.vue'
 import { db } from '../firebase/init'
+import { withFirestoreTimeout } from '../firebase/firestoreTimeout'
 
 const isbn = ref('')
 const name = ref('')
+const bookListRef = ref(null)
 const isSaving = ref(false)
 const statusMessage = ref('')
 const statusType = ref('')
@@ -25,13 +28,17 @@ const addBook = async () => {
   statusMessage.value = 'Adding book...'
 
   try {
-    await addDoc(collection(db, 'books'), {
-      isbn: numericIsbn,
-      name: trimmedName
-    })
+    await withFirestoreTimeout(
+      addDoc(collection(db, 'books'), {
+        isbn: numericIsbn,
+        name: trimmedName
+      }),
+      'Adding the book'
+    )
 
     isbn.value = ''
     name.value = ''
+    await bookListRef.value?.loadBooks()
     statusType.value = 'success'
     statusMessage.value = 'Book added successfully.'
   } catch (error) {
@@ -46,7 +53,7 @@ const addBook = async () => {
 <template>
   <section class="py-4">
     <div class="row justify-content-center">
-      <div class="col-lg-8">
+      <div class="col-lg-10">
         <h1 class="mb-4">Add Book</h1>
 
         <div class="card shadow-sm">
@@ -92,6 +99,8 @@ const addBook = async () => {
             </div>
           </div>
         </div>
+
+        <BookList ref="bookListRef" />
       </div>
     </div>
   </section>
