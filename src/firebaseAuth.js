@@ -1,5 +1,7 @@
 import { ref, computed } from 'vue'
-import { getAuth, onAuthStateChanged } from 'firebase/auth'
+import { onAuthStateChanged } from 'firebase/auth'
+
+import { auth } from './firebase/init'
 
 // Frontend email -> role mapping.
 // Demo only: roles are hard-coded on the client and are NOT secure.
@@ -28,12 +30,16 @@ export const roleLabel = computed(() =>
 
 export const isAdmin = computed(() => userRole.value === 'admin')
 
-// Must be called AFTER initializeApp() so getAuth() has a default app.
+let unsubscribeAuthListener = null
+
 export const initFirebaseAuthListener = () => {
-  const auth = getAuth()
-  onAuthStateChanged(auth, (user) => {
+  if (unsubscribeAuthListener) return unsubscribeAuthListener
+
+  unsubscribeAuthListener = onAuthStateChanged(auth, (user) => {
     firebaseUser.value = user
     isFirebaseAuthenticated.value = !!user
     userRole.value = user ? roleForEmail(user.email) : null
   })
+
+  return unsubscribeAuthListener
 }

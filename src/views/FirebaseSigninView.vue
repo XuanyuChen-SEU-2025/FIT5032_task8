@@ -2,16 +2,15 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth'
+import { signInWithEmailAndPassword } from 'firebase/auth'
 
+import { auth } from '../firebase/init'
 import { roleForEmail } from '../firebaseAuth'
 
 const router = useRouter()
 
 const email = ref('')
 const password = ref('')
-
-const auth = getAuth()
 
 const signin = () => {
   signInWithEmailAndPassword(auth, email.value, password.value)

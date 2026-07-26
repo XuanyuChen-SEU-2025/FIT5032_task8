@@ -2,14 +2,14 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth'
+import { createUserWithEmailAndPassword } from 'firebase/auth'
+
+import { auth } from '../firebase/init'
 
 const router = useRouter()
 
 const email = ref('')
 const password = ref('')
-
-const auth = getAuth()
 
 const register = () => {
   createUserWithEmailAndPassword(auth, email.value, password.value)

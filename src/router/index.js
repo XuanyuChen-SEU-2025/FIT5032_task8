@@ -9,6 +9,7 @@ import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
 import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 import FirebaseDashboardView from '@/views/FirebaseDashboardView.vue'
 import FirebaseLogoutView from '@/views/FirebaseLogoutView.vue'
+import AddBookView from '@/views/AddBookView.vue'
 import { isFirebaseAuthenticated } from '../firebaseAuth'
 
 const routes = [
@@ -57,6 +58,11 @@ const routes = [
     path: '/FireLogout',
     name: 'FireLogout',
     component: FirebaseLogoutView
+  },
+  {
+    path: '/addbook',
+    name: 'AddBook',
+    component: AddBookView
   }
 ]
 

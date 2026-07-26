@@ -2,11 +2,10 @@
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { getAuth, signOut } from 'firebase/auth'
+import { signOut } from 'firebase/auth'
 
+import { auth } from '../firebase/init'
 const router = useRouter()
-
-const auth = getAuth()
 
 const handleLogout = async () => {
   try {
